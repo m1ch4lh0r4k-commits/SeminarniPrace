@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>Záchrana z neznámé soustavy</name>
-    <description>Textová adventura v jazyce Java podle GDD Záchrana z neznámé soustavy.</description>
+    <description>Textová adventura Záchrana z neznámé soustavy</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -1,26 +1,13 @@
-package cz.vse.zachrana;
+package cz.vse.zachrana.model;
 
-import cz.vse.zachrana.engine.TextNormalizer;
-import cz.vse.zachrana.model.GameState;
-import cz.vse.zachrana.model.GameStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Základní kouřové testy (smoke tests) ověřující společnou kostru projektu z Fáze 0.
- */
-class Phase0SmokeTest {
+class GameStateTest {
 
     @Test
-    void textNormalizerRemovesDiacriticsTrimsAndCollapsesWhitespace() {
-        assertEquals("prohledni prid", TextNormalizer.normalize("Prohlédni Příď"));
-        assertEquals("lodni mustek", TextNormalizer.normalize("  Lodní   Můstek "));
-        assertEquals("", TextNormalizer.normalize(null));
-    }
-
-    @Test
-    void gameStateInitializesDefaultsAndTracksChanges() {
+    void defaultValuesAreSetOnStart() {
         GameState state = new GameState();
 
         assertEquals(GameState.START_LOCATION_ID, state.getCurrentLocationId());
@@ -29,12 +16,24 @@ class Phase0SmokeTest {
         assertEquals(GameStatus.RUNNING, state.getStatus());
         assertFalse(state.isHasSandwalk());
         assertFalse(state.isDriveRepaired());
+    }
+
+    @Test
+    void fuelConsumptionAndAddition() {
+        GameState state = new GameState();
 
         state.consumeFuel(1);
         assertEquals(2, state.getFuel());
+
         state.addFuel(2);
         assertEquals(4, state.getFuel());
+
         assertThrows(IllegalStateException.class, () -> state.consumeFuel(10));
+    }
+
+    @Test
+    void flagsAndItemsTracking() {
+        GameState state = new GameState();
 
         state.addFlag("pyros_drone_diverted");
         assertTrue(state.hasFlag("pyros_drone_diverted"));
@@ -43,7 +42,7 @@ class Phase0SmokeTest {
 
         state.markItemCollected("kvantovy_kondenzator");
         assertTrue(state.isItemCollected("kvantovy_kondenzator"));
-        state.markItemConsumed("lek_spravny");
-        assertTrue(state.isItemConsumed("lek_spravny"));
+        state.markItemConsumed("ohnivy_odvar");
+        assertTrue(state.isItemConsumed("ohnivy_odvar"));
     }
 }

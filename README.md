@@ -1,49 +1,31 @@
 # Záchrana z neznámé soustavy
 
-Textová adventura v jazyce Java vytvořená podle herního návrhu (GDD) **Záchrana z neznámé soustavy**. Hráč jako pilot poškozené průzkumné lodě prozkoumává pět planet neznámé soustavy, sbírá klíčové součástky superpohonu, hospodaří s palivem a snaží se opravit loď a uniknout.
+Seminární práce v jazyce Java. Textová adventura, kde hráč jako pilot poškozené průzkumné lodi prozkoumává pět planet, sbírá součástky pohonu a snaží se opravit loď a uniknout ze soustavy.
 
-## Požadavky a spuštění (Maven)
+## Požadavky a spuštění
 
-- **Java**: JDK 21+ (projekt je konfigurován s `<maven.compiler.release>21</maven.compiler.release>`)
-- **Build nástroj**: Maven 3.9+
+Projekt používá Java 21+ a Maven.
 
 ```bash
-# Spuštění unit testů (JUnit 5)
+# Spuštění testů
 mvn test
 
-# Kompilace a spuštění hry
+# Spuštění aplikace
 mvn compile exec:java
 ```
 
-## Struktura balíčků (`cz.vse.zachrana`)
+## Struktura projektu (`cz.vse.zachrana`)
 
-- `model/` – doménový model a běhový stav (`GameEntity`, `ItemType`, `GameStatus`, `GameState`, dále rozšíří Člen 1)
-- `command/` – rozhraní `Command` a implementace textových příkazů hráče
-- `puzzle/` – rozhraní `PlanetPuzzle` a logika hádanek a rizik na jednotlivých planetách
-- `io/` – rozhraní `GameStorage`, načítání herních dat z JSON a delta ukládání/načítání hry
-- `engine/` – `TextNormalizer`, parser příkazů a hlavní herní smyčka (`GameEngine`)
-- `src/main/resources/data/` – vstupní datové soubory JSON (lokality, předměty, NPC, dialogy, úkoly)
+- `model/` - herní entity, stavy a běhový stav hry
+- `command/` - rozhraní a třídy pro textové příkazy
+- `puzzle/` - hádanky a překážky jednotlivých planet
+- `io/` - načítání JSON dat a ukládání/načítání rozehrané hry
+- `engine/` - parser příkazů, normalizace textu a herní smyčka
+- `src/main/resources/data/` - vstupní JSON soubory se světem hry
 
-## Týmové rozdělení a Git workflow (4 členové)
+## Rozdělení větví v týmu
 
-Ze společného základu na větvi `main` si každý člen týmu založí vlastní feature větev, průběžně commituje po menších logických celcích a po dokončení sloučí změny přes Pull Request:
-
-| Člen | Větev | Odpovědnost | Testy |
-| :--- | :--- | :--- | :--- |
-| **Člen 1** | `feature/domain-model` | Třídy v `model/` (`Location`, `Item`, `Npc`, `Quest`, `Player`, `Inventory`, rozšíření `GameState`) + datové JSON soubory v `resources/data/` | `InventoryTest`, `PlayerTest` |
-| **Člen 2** | `feature/engine-commands` | `GameEngine`, `CommandParser`, `Main` + příkazy v `command/` (`jdi`, `let`, `ponor`, `vyplav`, `prohledni`, `vezmi`, `poloz`, `pouzij`, `inventar`, `mluv`, `ukoly`, `stav`, `mapa`, `oprav`, `odlet`, `napoveda`, `konec`) | `CommandParserTest`, `FlightAndFuelTest` |
-| **Člen 3** | `feature/planet-puzzles` | Implementace `PlanetPuzzle` pro všech 5 planet (**Atlantlis**, **Amazon**, **Pyros**, **Cryonis**, **Brrakis**) + vyhodnocení podmínek výhry a smrti | `PlanetPuzzlesTest` |
-| **Člen 4** | `feature/persistence-io` | `WorldLoader` (načítání JSON z `resources`), `JsonSaveManager` implementující `GameStorage` (delta save/load) + příkazy `uloz` a `nacti` | `WorldLoaderTest`, `SaveLoadTest`, `FullPlaythroughTest` |
-
-### Doporučený postup v Gitu
-
-```bash
-git checkout main
-git pull
-git checkout -b feature/<nazev-vetve>
-
-# průběžná práce a menší commity
-git add <soubory>
-git commit -m "Stručný popis změny"
-git push -u origin feature/<nazev-vetve>
-```
+- `feature/domain-model` - doménové třídy (`model/`) a JSON data
+- `feature/engine-commands` - herní smyčka (`engine/`) a příkazy (`command/`)
+- `feature/planet-puzzles` - hádanky pro Atlantlis, Amazon, Pyros, Cryonis a Brrakis (`puzzle/`)
+- `feature/persistence-io` - načítání světa a ukládání/načítání pozice (`io/`)

@@ -3,21 +3,13 @@ package cz.vse.zachrana.engine;
 import java.text.Normalizer;
 import java.util.Locale;
 
-/**
- * Pomocná třída pro normalizaci textových vstupů od hráče (odstranění diakritiky,
- * převod na malá písmena a sjednocení mezer).
- */
+/** Pomocná třída pro sjednocení textových vstupů od hráče. */
 public final class TextNormalizer {
 
     private TextNormalizer() {
     }
 
-    /**
-     * Normalizuje vstupní řetězec pro bezproblémové porovnávání příkazů a názvů entit.
-     *
-     * @param input vstupní text od uživatele (může být {@code null})
-     * @return normalizovaný řetězec bez diakritiky, malými písmeny a se sjednocenými mezerami
-     */
+    // Odstraní diakritiku, převede na malá písmena a sjednotí mezery
     public static String normalize(String input) {
         if (input == null) {
             return "";
